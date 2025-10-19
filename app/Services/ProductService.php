@@ -6,6 +6,7 @@ use App\Services\Interfaces\ProductServiceInterface;
 use App\Repositories\Interfaces\ProductRepositoryInterface;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Cache;
+
 /**
  * Class ProductService
  * @package App\Services
@@ -31,20 +32,35 @@ class ProductService implements ProductServiceInterface
     public function store(array $data)
     {
         Cache::forget('all_products');
-        if (isset($data['images']) && $data['images'] instanceof \Illuminate\Http\UploadedFile) {
-            $filename = time() . '_' . $data['images']->getClientOriginalName();
-            $path = $data['images']->storeAs('uploads/products', $filename, 'public');
-            $data['images'] = 'storage/' . $path;
-        }
-        return $this->productRepository->create($data);
+        $data = $this->handleImageUpload($data);
+        $product = $this->productRepository->create($data);
+        $product = $product->fresh();
+        $product->sizes()->sync($data['sizes'] ?? []);
+        $product->colors()->sync($data['colors'] ?? []);
+        return $product;
     }
     public function update($id, array $data)
     {
         Cache::forget('all_products');
         $product = $this->productRepository->find($id);
+        $data = $this->handleImageUpload($data, $product->images);
+        $updatedProduct = $this->productRepository->update($id, $data);
+
+        $updatedProduct = $updatedProduct->fresh();
+        $updatedProduct->sizes()->sync($data['sizes'] ?? []);
+        $updatedProduct->colors()->sync($data['colors'] ?? []);
+        return $updatedProduct;
+    }
+    public function delete($id)
+    {
+        Cache::forget('all_products');
+        return $this->productRepository->delete($id);
+    }
+    private function handleImageUpload(array $data, ?string $oldImage = null): array
+    {
         if (isset($data['images']) && $data['images'] instanceof \Illuminate\Http\UploadedFile) {
-            if ($product->images && Storage::disk('public')->exists(str_replace('storage/', '', $product->images))) {
-                Storage::disk('public')->delete(str_replace('storage/', '', $product->images));
+            if ($oldImage && Storage::disk('public')->exists(str_replace('storage/', '', $oldImage))) {
+                Storage::disk('public')->delete(str_replace('storage/', '', $oldImage));
             }
             $filename = time() . '_' . $data['images']->getClientOriginalName();
             $path = $data['images']->storeAs('uploads/products', $filename, 'public');
@@ -52,11 +68,10 @@ class ProductService implements ProductServiceInterface
         } else {
             unset($data['images']);
         }
-        return $this->productRepository->update($id, $data);
+        return $data;
     }
-    public function delete($id)
+    public function getRelatedProducts($categoryId, $productId, $limit)
     {
-        Cache::forget('all_products');
-        return $this->productRepository->delete($id);
+        return $this->productRepository->getRelatedProducts($categoryId, $productId, $limit);
     }
 }

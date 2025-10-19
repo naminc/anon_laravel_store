@@ -70,23 +70,22 @@
                             @foreach ($products as $product)
                                 <div class="showcase">
                                     <div class="showcase-banner">
-                                        <img src="{{ asset($product->images) }}" alt="{{ $product->name }}" width="300"
-                                            class="product-img default">
-                                        <img src="{{ asset($product->images) }}" alt="{{ $product->name }}" width="300"
-                                            class="product-img hover">
+                                        <a href="{{ route('products.detail', $product->id) }}">
+                                            <img src="{{ asset($product->images) }}" alt="{{ $product->name }}"
+                                                width="300" class="product-img default">
+                                            <img src="{{ asset($product->images) }}" alt="{{ $product->name }}"
+                                                width="300" class="product-img hover">
+                                        </a>
                                         <div class="showcase-actions">
-                                            <form action="{{ route('cart.add') }}" method="post">
-                                                @csrf
-                                                <input type="hidden" name="product_id" value="{{ $product->id }}">
-                                                <button type="submit" class="btn-action">
-                                                    <ion-icon name="bag-add-outline"></ion-icon>
-                                                </button>
-                                            </form>
+                                            <a href="{{ route('products.detail', $product->id) }}" class="btn-action">
+                                                <ion-icon name="eye-outline"></ion-icon>
+                                            </a>
                                         </div>
                                     </div>
+
                                     <div class="showcase-content">
                                         <a href="#" class="showcase-category">{{ $product->category->name }}</a>
-                                        <a href="#">
+                                        <a href="{{ route('products.detail', $product->id) }}">
                                             <h3 class="showcase-title">{{ $product->name }}</h3>
                                         </a>
                                         <div class="showcase-rating">
@@ -118,8 +117,7 @@
                                 class="testimonial-banner" width="80" height="80">
                             <p class="testimonial-name">{{ $setting->author }}</p>
                             <p class="testimonial-title">CEO & Founder Invision</p>
-                            <img src="/assets/images/icons/quotes.svg" alt="quotation" class="quotation-img"
-                                width="26">
+                            <img src="/assets/images/icons/quotes.svg" alt="quotation" class="quotation-img" width="26">
                             <p class="testimonial-desc">
                                 {{ $setting->description }}
                             </p>

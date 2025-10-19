@@ -8,6 +8,8 @@ use App\Services\Interfaces\ProductServiceInterface;
 use App\Services\Interfaces\CategoryServiceInterface;
 use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\UpdateProductRequest;
+use App\Models\Size;
+use App\Models\Color;
 class ProductController extends Controller
 {
     protected $productService;
@@ -22,7 +24,9 @@ class ProductController extends Controller
     {
         $products = $this->productService->getAll();
         $categories = $this->categoryService->getAll();
-        return view('admin.products.index', compact('products', 'categories'));
+        $sizes = Size::all();
+        $colors = Color::all();
+        return view('admin.products.index', compact('products', 'categories', 'sizes', 'colors'));
     }
     public function store(StoreProductRequest $request)
     {
@@ -52,5 +56,15 @@ class ProductController extends Controller
             $result ? 'success' : 'error',
             $result ? 'Product deleted successfully' : 'Product delete failed'
         );
+    }
+    public function getSizes($id)
+    {
+        $product = $this->productService->getById($id);
+        return response()->json($product->sizes->pluck('id'));
+    }
+    public function getColors($id)
+    {
+        $product = $this->productService->getById($id);
+        return response()->json($product->colors->pluck('id'));
     }
 }

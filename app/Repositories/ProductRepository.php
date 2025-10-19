@@ -33,4 +33,8 @@ class ProductRepository implements ProductRepositoryInterface
     {
         return Product::destroy($id);
     }
+    public function getRelatedProducts($categoryId, $productId, $limit)
+    {
+        return Product::where('category_id', $categoryId)->where('id', '!=', $productId)->orderBy('created_at', 'desc')->limit($limit)->get();
+    }
 }

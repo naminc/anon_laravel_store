@@ -89,6 +89,11 @@
                                         </td>
                                     </tr>
                                 @endforeach
+                                @if ($orders->isEmpty())
+                                    <tr>
+                                        <td colspan="11" class="text-center">No orders found</td>
+                                    </tr>
+                                @endif
                             </tbody>
                         </table>
                     </div>

@@ -41,6 +41,7 @@
                       <img src="{{ asset($item->product->images) }}" alt="{{ $item->product->name }}" class="cart-product-img">
                       <div>
                         <h3 class="cart-product-title">{{ $item->product->name }}</h3>
+                        <p class="cart-product-info">@if ($item->size) Size: {{ $item->size->name }} @endif @if ($item->color) | Color: {{ $item->color->name }} @endif</p>
                       </div>
                     </div>
                   </td>

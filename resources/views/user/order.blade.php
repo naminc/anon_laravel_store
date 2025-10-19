@@ -20,6 +20,10 @@
                         <ion-icon name="chevron-forward-outline"></ion-icon>
                     </span>
                     <span class="breadcrumb-item active">Order Details</span>
+                    <span class="breadcrumb-separator">
+                        <ion-icon name="chevron-forward-outline"></ion-icon>
+                    </span>
+                    <span class="breadcrumb-item active">Order #ORD-{{ $order->id }}</span>
                 </div>
 
                 <!-- Order Header -->
@@ -56,6 +60,7 @@
                                         class="item-image">
                                     <div class="item-details">
                                         <h3 class="item-name">{{ $detail->product->name }}</h3>
+                                        <p class="item-variant">@if ($detail->size) Size: {{ $detail->size->name }} @endif @if ($detail->color) | Color: {{ $detail->color->name }} @endif</p>
                                         <div class="item-price-qty">
                                             <span class="item-price">${{ number_format($detail->price, 2) }}</span>
                                             <span class="item-quantity">Quantity: {{ $detail->quantity }}</span>

@@ -9,5 +9,6 @@ interface ProductRepositoryInterface
     public function update($id, array $data);
     public function find($id);
     public function delete($id);
+    public function getRelatedProducts($categoryId, $productId, $limit);
 }
     

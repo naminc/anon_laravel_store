@@ -8,31 +8,49 @@ use Illuminate\Support\Facades\DB;
 
 class CartRepository implements CartRepositoryInterface
 {
+    /**
+     * Add or update cart item
+     */
     public function add(array $data)
     {
         return DB::transaction(function () use ($data) {
-            $cart = Cart::where('user_id', $data['user_id'])
-                ->where('product_id', $data['product_id'])
-                ->first();
+            $query = Cart::where('user_id', $data['user_id'])
+                ->where('product_id', $data['product_id']);
+
+            if (!empty($data['size_id'])) {
+                $query->where('size_id', $data['size_id']);
+            } else {
+                $query->whereNull('size_id');
+            }
+
+            if (!empty($data['color_id'])) {
+                $query->where('color_id', $data['color_id']);
+            } else {
+                $query->whereNull('color_id');
+            }
+
+            $cart = $query->first();
 
             if ($cart) {
-                $cart->quantity += $data['quantity'];
-                $cart->save();
+                $cart->increment('quantity', $data['quantity'] ?? 1);
             } else {
                 $cart = Cart::create($data);
             }
 
-            return $cart;
+            return $cart->load(['product', 'size', 'color']);
         });
     }
+
     public function get($user_id)
     {
-        return Cart::where('user_id', $user_id)->with('product')->get();
+        return Cart::select('id', 'user_id', 'product_id', 'size_id', 'color_id', 'quantity')
+            ->where('user_id', $user_id)
+            ->with(['product', 'size', 'color'])
+            ->get();
     }
-    public function update($id, $quantity)
+    public function update($id, array $data)
     {
-        $quantity = max(1, (int) $quantity);
-        return Cart::where('id', $id)->update(['quantity' => $quantity]);
+        return Cart::where('id', $id)->update($data);
     }
     public function getCount($user_id)
     {
@@ -41,5 +59,9 @@ class CartRepository implements CartRepositoryInterface
     public function delete($id)
     {
         return Cart::where('id', $id)->delete();
+    }
+    public function findByAttributes(array $attributes)
+    {
+        return Cart::where($attributes)->first();
     }
 }

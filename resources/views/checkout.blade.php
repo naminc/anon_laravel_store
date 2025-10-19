@@ -149,6 +149,7 @@
                                         class="item-img">
                                     <div class="item-details">
                                         <h4 class="item-name">{{ $item->product->name }}</h4>
+                                        <p class="item-variant">@if ($item->size) Size: {{ $item->size->name }} @endif @if ($item->color) | Color: {{ $item->color->name }} @endif</p>
                                     </div>
                                     <div>
                                         <span class="item-price">${{ $item->product->price }}</span>

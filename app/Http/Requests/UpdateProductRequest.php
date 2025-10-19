@@ -5,6 +5,7 @@ namespace App\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Http\Exceptions\HttpResponseException;
+
 class UpdateProductRequest extends FormRequest
 {
     /**
@@ -30,8 +31,13 @@ class UpdateProductRequest extends FormRequest
             'name'         => 'required|string|max:255',
             'price'        => 'required|numeric|min:0',
             'description'  => 'nullable|string',
+            'long_description' => 'nullable|string',
             'status'       => 'required|in:active,inactive',
             'images'        => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'sizes'  => 'nullable|array',
+            'sizes.*' => 'exists:sizes,id',
+            'colors'  => 'nullable|array',
+            'colors.*' => 'exists:colors,id',
         ];
     }
 
@@ -49,11 +55,16 @@ class UpdateProductRequest extends FormRequest
             'price.numeric'        => 'Price must be a number',
             'price.min'            => 'Price must be greater than 0',
             'description.string'   => 'Description must be a string',
+            'long_description.string' => 'Long description must be a string',
             'status.required'      => 'Status is required',
             'status.in'            => 'Status must be active or inactive',
             'images.image'         => 'Images must be an image',
             'images.mimes'         => 'Images must be in jpg, jpeg, or png format',
             'images.max'           => 'Images must be less than 2MB',
+            'sizes.array' => 'Sizes must be an array',
+            'sizes.*.exists' => 'Selected size is invalid',
+            'colors.array' => 'Colors must be an array',
+            'colors.*.exists' => 'Selected color is invalid',
         ];
     }
 

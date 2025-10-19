@@ -23,9 +23,12 @@ class CartController extends Controller
     {
         $request->validate([
             'product_id' => 'required|exists:products,id',
+            'size_id'    => 'nullable|exists:sizes,id',
+            'color_id'   => 'nullable|exists:colors,id',
             'quantity' => 'nullable|integer|min:1'
+
         ]);
-        $data = $request->only('product_id', 'quantity');
+        $data = $request->only('product_id', 'size_id', 'color_id', 'quantity');
         $data['quantity'] = $data['quantity'] ?? 1;
         $result = $this->cartService->add($data);
         return redirect()->back()->with(

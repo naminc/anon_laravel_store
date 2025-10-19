@@ -53,7 +53,14 @@
                         @foreach ($order->details as $index => $item)
                             <tr>
                                 <td>{{ $index + 1 }}</td>
-                                <td>{{ $item->product->name }}</td>
+                                <td>{{ $item->product->name }}
+                                    @if ($item->size)
+                                        <span class="badge bg-gray">{{ $item->size->name }}</span>
+                                    @endif
+                                    @if ($item->color)
+                                        <span class="badge bg-gray">{{ $item->color->name }}</span>
+                                    @endif
+                                </td>
                                 <td>{{ $item->quantity }}</td>
                                 <td>${{ number_format($item->price, 2) }}</td>
                                 <td>${{ number_format($item->quantity * $item->price, 2) }}</td>

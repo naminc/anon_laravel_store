@@ -7,6 +7,7 @@ use App\Repositories\Interfaces\OrderRepositoryInterface;
 use App\Repositories\Interfaces\OrderDetailRepositoryInterface;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Collection;
+
 /**
  * Class CheckoutService
  * @package App\Services
@@ -50,6 +51,8 @@ class CheckoutService implements CheckoutServiceInterface
                 $this->orderDetailRepo->create([
                     'order_id' => $order->id,
                     'product_id' => $item->product_id,
+                    'size_id'  => $item->size_id,
+                    'color_id' => $item->color_id,
                     'quantity' => $item->quantity,
                     'price' => $item->product->price,
                 ]);

@@ -5,6 +5,7 @@ namespace App\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Http\Exceptions\HttpResponseException;
+
 class StoreProductRequest extends FormRequest
 {
     /**
@@ -30,7 +31,12 @@ class StoreProductRequest extends FormRequest
             'price'       => 'required|numeric|min:0',
             'images'       => 'required|image|mimes:jpg,jpeg,png|max:2048',
             'description' => 'nullable|string',
+            'long_description' => 'nullable|string',
             'status'      => 'required|in:active,inactive',
+            'sizes'       => 'nullable|array',
+            'sizes.*'     => 'exists:sizes,id',
+            'colors'      => 'nullable|array',
+            'colors.*'    => 'exists:colors,id',
         ];
     }
 
@@ -52,6 +58,11 @@ class StoreProductRequest extends FormRequest
             'description.string'   => 'Description must be a string',
             'status.required'      => 'Status is required',
             'status.in'            => 'Status must be active or inactive',
+            'long_description.string' => 'Long description must be a string',
+            'sizes.array' => 'Sizes must be an array',
+            'sizes.*.exists' => 'Selected size is invalid',
+            'colors.array' => 'Colors must be an array',
+            'colors.*.exists' => 'Selected color is invalid',
         ];
     }
 

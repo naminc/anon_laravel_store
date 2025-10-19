@@ -6,7 +6,8 @@ interface CartRepositoryInterface
 {
     public function add(array $data);
     public function get($user_id);
-    public function update($id, $quantity);
+    public function update($id, array $data);
     public function getCount($user_id);
     public function delete($id);
+    public function findByAttributes(array $attributes);
 }

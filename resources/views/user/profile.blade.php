@@ -124,6 +124,11 @@
                                     <td><a href="{{ route('user.orders.show', $order->id) }}" class="view-btn" data-order="ORD-{{ $order->id }}">View</a></td>
                                 </tr>
                                 @endforeach
+                                @if ($orders->isEmpty())
+                                    <tr>
+                                        <td colspan="5" style="text-align: center;">No orders found</td>
+                                    </tr>
+                                @endif
                             </tbody>
                         </table>
                     </div>

@@ -7,7 +7,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\CategoryController;
-use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\SettingController;
@@ -16,6 +16,7 @@ use App\Http\Middleware\AuthenticateMiddleware;
 use App\Http\Middleware\LoginMiddleware;
 use App\Http\Middleware\AdminMiddleware;
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\ProductController;
 
 /*
 |--------------------------------------------------------------------------
@@ -41,9 +42,16 @@ Route::middleware(['login'])->group(function () {
 //     Route::get('/home',[HomeController::class,'index'])->name('home.page');
 // });
 
+// Home
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/home', [HomeController::class, 'index'])->name('home.page');
 Route::get('/admin', [AdminController::class, 'index'])->middleware('admin')->name('admin.index');
+
+// Product
+Route::get('/products/detail/{id}', [ProductController::class, 'detail'])->name('products.detail');
+Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+
+
 Route::middleware(['authenticate'])->group(function () {
     Route::get('/cart', [CartController::class, 'index'])->name('cart.page');
     Route::post('/cart/add', [CartController::class, 'addToCart'])->name('cart.add');
@@ -59,6 +67,7 @@ Route::middleware(['authenticate'])->group(function () {
     Route::get('/user/orders/{id}', [AccountController::class, 'showOrder'])->name('user.orders.show');
 });
 
+// Admin
 Route::prefix('admin')->middleware(['admin'])->group(function () {
     Route::prefix('users')->group(function () {
         Route::get('/', [UserController::class, 'index'])->name('admin.users.index');
@@ -82,10 +91,12 @@ Route::prefix('admin')->middleware(['admin'])->group(function () {
         Route::delete('/{id}', [CategoryController::class, 'destroy'])->name('admin.categories.destroy');
     });
     Route::prefix('products')->group(function () {
-        Route::get('/', [ProductController::class, 'index'])->name('admin.products.index');
-        Route::post('/store', [ProductController::class, 'store'])->name('admin.products.store');
-        Route::post('/update', [ProductController::class, 'update'])->name('admin.products.update');
-        Route::delete('/{id}', [ProductController::class, 'destroy'])->name('admin.products.destroy');
+        Route::get('/', [AdminProductController::class, 'index'])->name('admin.products.index');
+        Route::post('/store', [AdminProductController::class, 'store'])->name('admin.products.store');
+        Route::post('/update', [AdminProductController::class, 'update'])->name('admin.products.update');
+        Route::delete('/{id}', [AdminProductController::class, 'destroy'])->name('admin.products.destroy');
+        Route::get('/{id}/sizes', [AdminProductController::class, 'getSizes'])->name('admin.products.getSizes');
+        Route::get('/{id}/colors', [AdminProductController::class, 'getColors'])->name('admin.products.getColors');
     });
     Route::prefix('settings')->group(function () {
         Route::get('/', [SettingController::class, 'index'])->name('admin.settings.index');
